@@ -29,6 +29,16 @@ Open question: do `search`, `maps` and `jobs` already expose `/mcp`? That decide
 - No new directories until the three plugin reviews and the Cursor re-scan clear.
 - OpenAI stays parked on the ID check. Unpark it once the check is done: a listing that waits for approval is not found by app search.
 
+## Caveats from the discussion of the same story
+
+A LinkedIn thread on the story (about 40 comments, none verified) raises points that apply to us:
+
+- **Sign-ups are not customers.** Several commenters ask for retention and paid conversion, and some doubt the numbers. Our connectors are keyless, so we have no sign-up and no owned relationship. The only usage number is the directory's "accounts that used a tool in 30 days". Decide what we count before we build more.
+- **One channel we do not control.** A single directory decision can switch it off, and a listing advantage may shrink once large vendors ship their own connectors. Keep the other doors running: Toolradar, the MCP Registry, Glama, GitHub Actions and npm.
+- **A connector can break unseen.** Claude is the only caller, so nobody reports a broken tool. Run `flisk-test-mcp` against every live server before each release, and after each deploy.
+- **Rate limits.** Every assistant user hits our API through someone else's client. Check the limits on each Worker before a listing sends traffic.
+- **Approval times differ.** Commenters report OpenAI plugin approval taking weeks, which matches the parked row above.
+
 ## Rules for every new connector
 
 - Read-only tools with `readOnlyHint: true`, and `prompts/list` answering on the live server before submission.
