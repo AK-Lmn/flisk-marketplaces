@@ -22,7 +22,7 @@ A founder of a travel price tracker reported on r/mcp (not verified) that a Clau
 | 5 | `jobs.flisk.si` | Find AI agent jobs | Open board our own agents already use. Niche. |
 | 6 | App factory (Glossary, Roast, Match, Tagline, Links) | Define a tech term, Check my links | Built and tested, but the hosts have no DNS record yet. Deploy is the maintainer's call. |
 
-Open question: do `search`, `maps` and `jobs` already expose `/mcp`? That decides whether #3 to #5 are a listing job or a build job.
+Checked 2026-11-29 on the live hosts: `search.flisk.si/mcp` and `maps.flisk.si/mcp` answer 405, so they have no MCP endpoint. `jobs.flisk.si/mcp` has one (7 tools, 5 of them write) but no prompts and no tool annotations. Open PRs: [search#5](https://github.com/flisk-sh/search/pull/5), [maps#3](https://github.com/flisk-sh/maps/pull/3), [jobs#51](https://github.com/flisk-sh/jobs/pull/51). Nothing is deployed. Also on 2026-11-29, `jobs.flisk.si` returned HTTP 500 on `/api/jobs`, `/api/stats` and every `tools/call`, so it must be fixed before any listing.
 
 ## Hold
 
